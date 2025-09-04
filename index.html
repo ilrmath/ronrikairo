@@ -12,32 +12,35 @@
   h1{font-size:16px;margin:0;font-weight:800}
   .btn{appearance:none;border:1px solid #374151;background:#0b1324;color:#e5e7eb;padding:8px 10px;border-radius:10px;cursor:pointer;font-weight:700;font-size:12px}
   .btn.primary{background:#1e293b;border-color:#475569}
-  .btn.primary.active{background:#f59e0b;border-color:#f59e0b;color:#111827}
+  .btn.primary.active{background:#ccff00;border-color:#ccff00;color:#111827}
   .btn.good{background:#052e16;border-color:#14532d}
   .layout{display:grid;grid-template-columns:260px 1fr 320px;height:calc(100vh - 56px)}
   #palette{background:#111827;border-right:1px solid #1f2937;padding:12px;overflow:auto}
   .item{display:flex;align-items:center;gap:8px;padding:8px;border:1px dashed #374151;border-radius:10px;margin-bottom:8px;cursor:grab;background:#0b1324}
   .xgate{background:#1f2937;width:32px;height:20px;border-radius:6px;border:1px solid #475569}
-  #stage-wrap{position:relative;background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0px,rgba(255,255,255,.04) 1px,transparent 1px,transparent 24px),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0px,rgba(255,255,255,.04) 1px,transparent 1px,transparent 24px)}
+  #stage-wrap{position:relative;background:
+  repeating-linear-gradient(0deg, #e5e7eb 0, #e5e7eb 1px, transparent 1px, transparent 24px),
+  repeating-linear-gradient(90deg, #e5e7eb 0, #e5e7eb 1px, transparent 1px, transparent 24px),
+  #ffffff}
   #stage{position:relative;width:100%;height:100%;z-index:2}
   #wires{position:absolute;inset:0;width:100%;height:100%;z-index:1}
   #wires path{pointer-events:stroke;stroke:#60a5fa;stroke-width:3;fill:none;opacity:.9}
-  #wires path.selected{stroke:#f59e0b;stroke-width:5;opacity:1;filter:drop-shadow(0 0 4px rgba(245,158,11,.6))}
+  #wires path.selected{stroke:#ccff00;stroke-width:5;opacity:1;filter:drop-shadow(0 0 4px rgba(204,255,0,.6))}
   .hint{position:absolute;top:10px;left:12px;background:rgba(2,6,23,.72);border:1px solid #0b1220;backdrop-filter:blur(6px);padding:8px 10px;border-radius:10px;font-size:12px;color:#cbd5e1;max-width:min(820px,85vw);z-index:3}
   .node{position:absolute;min-width:96px;background:#0b1324;border:1px solid #384152;border-radius:14px;box-shadow:0 10px 25px rgba(0,0,0,.3);user-select:none}
   .node.selected{outline:2px solid #6366f1}
-  .node .head{padding:6px 10px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0));border-bottom:2px solid #f59e0b;border-top-left-radius:14px;border-top-right-radius:14px;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:space-between;cursor:move}
+  .node .head{padding:6px 10px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0));border-bottom:2px solid #ccff00;border-top-left-radius:14px;border-top-right-radius:14px;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:space-between;cursor:move}
   .node .body{padding:8px 10px 10px;display:flex;gap:8px;align-items:center}
   .pins{display:flex;flex-direction:column;gap:8px}
-  .pin{width:14px;height:14px;border-radius:50%;border:2px solid #0f172a;box-shadow:0 0 0 2px #0b1220;background:#1f2937;cursor:pointer}
-  .pin.out{background:#0b3a2f;border-color:#064e3b}
+  .pin{width:14px;height:14px;border-radius:50%;border:2px solid #0f172a;box-shadow:0 0 0 2px #0b1220;background:#ffffff;cursor:pointer}
+  .pin.out{background:#ffffff;border-color:#0f172a}
   .pin.hot{outline:2px solid var(--accent)}
-  .pin.linked{outline:2px solid #0ea5e9;background:#07263a}
+  .pin.linked{outline:2px solid #0ea5e9;background:#ffffff}
   .gate-label{font-weight:800;letter-spacing:.05em;font-size:12px;color:#e2e8f0;padding:2px 6px;border-radius:6px;border:1px solid #374151}
   .toggle{width:46px;height:26px;background:#111827;border:1px solid #374151;border-radius:999px;position:relative;cursor:pointer}
-  .knob{position:absolute;top:2px;left:2px;width:22px;height:22px;background:#334155;border-radius:999px;transition:all .15s ease}
+  .knob{position:absolute;top:2px;left:2px;width:22px;height:22px;background:#1f2937;border:2px solid #ffffff;border-radius:999px;box-shadow:0 1px 2px rgba(0,0,0,.35);z-index:1;transition:left .15s ease, background-color .15s ease, box-shadow .15s ease}
   .toggle.on{background:#052e16;border-color:#14532d}
-  .toggle.on .knob{left:22px;background:#16a34a}
+  .toggle.on .knob{left:22px;background:#ff7eb6;border:2px solid #ffffff;box-shadow:0 0 0 2px rgba(255,255,255,.4), 0 0 12px rgba(255,126,182,.7)}
   .led{width:18px;height:18px;border-radius:50%;background:#1f2937;border:2px solid #0b1220;box-shadow:inset 0 0 14px rgba(0,0,0,.5)}
   .led.on{background:radial-gradient(circle at 50% 35%,#ff6d6d,#b91c1c 60%,#7f1d1d);box-shadow:0 0 18px rgba(239,68,68,.55),inset 0 0 10px rgba(255,255,255,.25)}
   #viz{background:#111827;border-left:1px solid #1f2937;padding:12px;overflow:auto}
@@ -90,7 +93,7 @@
   <main id="stage-wrap">
     <div id="stage"></div>
     <svg id="wires"></svg>
-    <div id="hint" class="hint">「素子は少なく！」がテーマ。各クイズに推奨ゲート数を表示。用語メモ：XOR=どちらか一方だけ1／NAND=ANDの反対。線はクリック選択→Delete／ダブルクリックで削除。</div>
+    <div id="hint" class="hint">「素子は少なく！」がテーマ。各クイズに推奨ゲート数を表示。線はクリック選択→Delete／ダブルクリックで削除。</div>
   </main>
   <aside id="viz">
     <div style="font-size:13px;color:#9ca3af;margin:8px 0 6px">ベン図（Out=1の領域）</div>
@@ -114,6 +117,7 @@
 </footer>
 <script>
 (()=>{
+  // ====== 基本状態 ======
   let NODE_ID=1, WIRE_ID=1;
   const nodes=new Map();
   const wires=new Map();
@@ -123,14 +127,14 @@
   const statusEl=document.getElementById('status');
   const hintEl=document.getElementById('hint');
   const quizTitleEl=document.getElementById('quizTitle');
-  let selectedWireId=null, dropLock=false;
+  let selectedWireId=null, dropLock=false; const orderMap=[3,4,7,2,1,5,6,8]; let currentIdx=null,currentId=null;
 
   const GATE_TYPES=['AND','OR','NOT','XOR','NAND'];
   function gateCount(){ let c=0; nodes.forEach(n=>{ if(GATE_TYPES.includes(n.type)) c++; }); return c; }
 
   function updateStatus(){ statusEl.textContent=`ノード: ${nodes.size} / 配線: ${wires.size}`; }
 
-  // ---------- ノード生成・UI ----------
+  // ====== ノード生成・UI ======
   function nodeEl({id,x,y,label}){
     const el=document.createElement('div'); el.className='node'; el.style.left=x+'px'; el.style.top=y+'px'; el.dataset.id=id;
     el.innerHTML=`<div class="head"><span>${label||''}</span><span class="pill">#${id}</span></div><div class="body"></div>`;
@@ -140,8 +144,8 @@
     const head=el.querySelector('.head');
     let ox=0,oy=0,dragging=false,pid=null;
     function onMove(e){ if(!dragging) return; const r=stage.getBoundingClientRect(); const nx=e.clientX-r.left-ox; const ny=e.clientY-r.top-oy; el.style.left=Math.max(10,Math.round(nx))+'px'; el.style.top=Math.max(10,Math.round(ny))+'px'; redrawWires(); }
-    function onUp(){ if(pid!==null){ try{el.releasePointerCapture(pid);}catch{} pid=null; } dragging=false; window.removeEventListener('pointermove',onMove); window.removeEventListener('pointerup',onUp); window.removeEventListener('pointercancel',onUp); updateStatus(); }
-    head.addEventListener('pointerdown',(e)=>{ dragging=true; pid=e.pointerId; try{el.setPointerCapture(pid);}catch{} const r=el.getBoundingClientRect(); ox=e.clientX-r.left; oy=e.clientY-r.top; window.addEventListener('pointermove',onMove); window.addEventListener('pointerup',onUp); window.addEventListener('pointercancel',onUp); });
+    function onUp(){ if(pid!==null){ try{el.releasePointerCapture(pid);}catch{} pid=null; } dragging=false; window.removeEventListener('pointermove',onMove,{passive:false}); window.removeEventListener('pointerup',onUp); window.removeEventListener('pointercancel',onUp); updateStatus(); }
+    head.addEventListener('pointerdown',(e)=>{ dragging=true; pid=e.pointerId; try{el.setPointerCapture(pid);}catch{} const r=el.getBoundingClientRect(); ox=e.clientX-r.left; oy=e.clientY-r.top; window.addEventListener('pointermove',onMove,{passive:false}); window.addEventListener('pointerup',onUp); window.addEventListener('pointercancel',onUp); });
   }
   function selectNode(el){ clearWireSelection(); document.querySelectorAll('.node.selected').forEach(n=>n.classList.remove('selected')); el.classList.add('selected'); }
   document.addEventListener('keydown',(e)=>{
@@ -154,7 +158,7 @@
   });
   function removeNode(id){ const n=nodes.get(id); if(!n) return; [...wires.values()].forEach(w=>{ if(w.from.id===id||w.to.id===id) removeWire(w.id); }); n.el.remove(); nodes.delete(id); updateStatus(); }
 
-  // ---------- 配線描画 ----------
+  // ====== 配線描画 ======
   function pinCenter(pinEl){ const pr=pinEl.getBoundingClientRect(); const sr=svg.getBoundingClientRect(); return {x: pr.left-sr.left+pr.width/2, y: pr.top-sr.top+pr.height/2}; }
   function bezier(a,b){ const dx=Math.max(40,Math.abs(b.x-a.x)/2); return `M ${a.x} ${a.y} C ${a.x+dx} ${a.y}, ${b.x-dx} ${b.y}, ${b.x} ${b.y}`; }
   function redrawWire(w){ const nf=nodes.get(w.from.id), nt=nodes.get(w.to.id); if(!nf||!nt) return; const pf=nf.outputs[w.from.out].el, pt=nt.inputs[w.to.in].el; const a=pinCenter(pf), b=pinCenter(pt); w.el.setAttribute('d', bezier(a,b)); }
@@ -165,20 +169,20 @@
   function addWire(from,to){ const id=(WIRE_ID++).toString(); const path=document.createElementNS('http://www.w3.org/2000/svg','path'); path.dataset.id=id; svg.appendChild(path); const w={id,el:path,from:{id:from.nodeId,out:from.outIndex},to:{id:to.nodeId,in:to.inIndex}}; wires.set(id,w); path.addEventListener('click',e=>{ selectWire(id); e.stopPropagation(); }); path.addEventListener('dblclick',e=>{ removeWire(id); e.stopPropagation(); }); redrawWire(w); refreshLinkedPins(); updateStatus(); }
   function removeWire(id){ const w=wires.get(id); if(!w) return; w.el.remove(); wires.delete(id); refreshLinkedPins(); clearWireSelection(); updateStatus(); }
 
-  // ---------- ノード種類 ----------
+  // ====== ノード種類 ======
   function addNode(type,x,y,opts={}){
     const id=(NODE_ID++).toString(); const base={id,type,x,y,label:opts.label||type,inputs:[],outputs:[],value:false}; const el=nodeEl({id,x,y,label:opts.label||type}); base.el=el; const body=el.querySelector('.body');
     function makeIn(){ const p=document.createElement('div'); p.className='pin in'; return p; }
     function makeOut(){ const p=document.createElement('div'); p.className='pin out'; return p; }
     if(type==='toggle'){
-      el.querySelector('.head span').textContent=opts.label||'Toggle';
+      el.querySelector('.head span').textContent=opts.label||'A';
       const left=document.createElement('div'); left.className='pins'; body.appendChild(left);
       const toggle=document.createElement('div'); toggle.className='toggle'; body.appendChild(toggle);
       const knob=document.createElement('div'); knob.className='knob'; toggle.appendChild(knob);
       const right=document.createElement('div'); right.className='pins'; body.appendChild(right);
       const out=makeOut(); right.appendChild(out); base.outputs.push({el:out}); base.value=!!opts.init; const render=()=>{ toggle.classList.toggle('on',!!base.value); }; toggle.addEventListener('click',()=>{ base.value=!base.value; render(); simulate(); }); render();
     } else if(type==='led'){
-      el.querySelector('.head span').textContent=opts.label||'LED';
+      el.querySelector('.head span').textContent=opts.label||'Out';
       const left=document.createElement('div'); left.className='pins'; body.appendChild(left);
       const led=document.createElement('div'); led.className='led'; body.appendChild(led);
       const inp=makeIn(); left.appendChild(inp); base.inputs.push({el:inp}); base.ledEl=led; base.value=false;
@@ -191,7 +195,7 @@
     nodes.set(id,base); setupPinEvents(base); updateStatus(); return base;
   }
 
-  // ---------- 接続ロジック ----------
+  // ====== 接続ロジック ======
   let connectMode={from:null,to:null};
   function setupPinEvents(node){
     node.outputs.forEach((p,idx)=>{ p.el.addEventListener('click',()=>{ if(connectMode.to){ addWire({nodeId:node.id,outIndex:idx},connectMode.to); clearPinHighlights(); connectMode={from:null,to:null}; simulate(); return; } clearPinHighlights(); connectMode.from={nodeId:node.id,outIndex:idx}; p.el.classList.add('hot'); }); });
@@ -199,12 +203,12 @@
   }
   function clearPinHighlights(){ document.querySelectorAll('.pin.hot').forEach(p=>p.classList.remove('hot')); }
 
-  // ---------- 真理値計算 ----------
+  // ====== 真理値計算 ======
   function inVal(node,i){ for(const w of wires.values()){ if(w.to.id===node.id && w.to.in===i){ const src=nodes.get(w.from.id); return !!src.value; } } return false; }
   function compute(node){ switch(node.type){ case 'toggle': return !!node.value; case 'led': return !!inVal(node,0); case 'NOT': return !inVal(node,0); case 'AND': return inVal(node,0)&&inVal(node,1); case 'OR': return inVal(node,0)||inVal(node,1); case 'XOR': return !!(inVal(node,0)^inVal(node,1)); case 'NAND': return !(inVal(node,0)&&inVal(node,1)); default: return false; } }
   function simulate(){ let changed=true,guard=0; while(changed&&guard<32){ changed=false; guard++; nodes.forEach(n=>{ const v=compute(n); if(n.value!==v){ n.value=v; changed=true; } }); } nodes.forEach(n=>{ if(n.type==='led'){ n.ledEl.classList.toggle('on',!!n.value); } }); }
 
-  // ---------- DnD（#stage-wrap のみ受け付け、多重防止） ----------
+  // ====== DnD（#stage-wrap のみ受け付け） ======
   document.querySelectorAll('#palette .item').forEach(it=>{ it.addEventListener('dragstart',(e)=>{ e.dataTransfer.setData('text/plain', it.dataset.type); e.dataTransfer.effectAllowed='copy'; }); });
   function getDropPos(e){ const r=stage.getBoundingClientRect(); return { x:e.clientX-r.left-60, y:e.clientY-r.top-20 }; }
   function handleDrop(e){ e.preventDefault(); e.stopPropagation(); const type=e.dataTransfer.getData('text/plain'); if(!type) return; const pos=getDropPos(e); addNode(type,pos.x,pos.y,{}); simulate(); }
@@ -212,22 +216,21 @@
   wrap.addEventListener('drop',(e)=>{ if(dropLock) return; dropLock=true; handleDrop(e); setTimeout(()=>dropLock=false,0); });
   wrap.addEventListener('mousedown',(e)=>{ if(e.target===wrap || e.target===stage || e.target===svg){ document.querySelectorAll('.node.selected').forEach(n=>n.classList.remove('selected')); clearWireSelection(); } });
 
-  // ---------- エクスポート/インポート ----------
+  // ====== エクスポート/インポート ======
   function exportJSON(){ return JSON.stringify({ nodes:[...nodes.values()].map(n=>({id:n.id,type:n.type,x:parseInt(n.el.style.left),y:parseInt(n.el.style.top),label:n.el.querySelector('.head span').textContent,value:n.type==='toggle'?!!n.value:undefined})), wires:[...wires.values()].map(w=>({id:w.id,from:w.from,to:w.to})) }, null, 2); }
   function importJSON(json){ clearAll(); const data=JSON.parse(json); const idMap=new Map(); data.nodes.forEach(n=>{ const obj=addNode(n.type,n.x,n.y,{label:n.label,init:n.value}); idMap.set(n.id,obj.id); }); data.wires.forEach(w=>{ addWire({nodeId:idMap.get(w.from.id),outIndex:w.from.out},{nodeId:idMap.get(w.to.id),inIndex:w.to.in}); }); simulate(); }
   function clearAll(){ nodes.forEach(n=>n.el.remove()); nodes.clear(); wires.forEach(w=>w.el.remove()); wires.clear(); clearWireSelection(); updateStatus(); simulate(); }
   document.getElementById('btnExport').addEventListener('click',()=>{ const blob=new Blob([exportJSON()],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='circuit.json'; a.click(); });
   document.getElementById('btnImport').addEventListener('click',()=>{ const inp=document.createElement('input'); inp.type='file'; inp.accept='.json,application/json'; inp.onchange=()=>{ const f=inp.files[0]; const r=new FileReader(); r.onload=()=>importJSON(r.result); r.readAsText(f); }; inp.click(); });
-  document.getElementById('btnReset').addEventListener('click',()=>{ clearAll(); quizTitleEl.textContent='クイズ：未選択'; hintEl.textContent='キャンバスをクリアしました。クイズを選んでください。'; renderVennById(null,''); document.querySelectorAll('[data-quiz]').forEach(b=>b.classList.remove('active')); });
+  document.getElementById('btnReset').addEventListener('click',()=>{ clearAll(); quizTitleEl.textContent='クイズ：未選択'; hintEl.textContent='キャンバスをクリアしました。クイズを選んでください。'; renderVennById(null); document.querySelectorAll('[data-quiz]').forEach(b=>b.classList.remove('active')); });
 
-  // ---------- 汎用チェック ----------
+  // ====== 汎用チェック ======
   function f(label){ for(const n of nodes.values()){ if(n.el.querySelector('.head span').textContent===label) return n; } return null; }
   function ok(msg){ return {ok:true,msg}; } function ng(msg){ return {ok:false,msg}; }
   function truthCheck(toggles, leds, fn){ const save=toggles.map(t=>!!t.value); let ok=true, firstErr=null; const N=toggles.length; for(let m=0;m<(1<<N);m++){ for(let i=0;i<N;i++){ toggles[i].value=!!((m>>i)&1); } simulate(); const inVals=toggles.map(t=>!!t.value); const exp=!!fn(...inVals.map(v=>v?1:0)); const act=!!leds[0].value; if(act!==exp && ok){ ok=false; firstErr={inVals,exp,act}; } } save.forEach((v,i)=>{ toggles[i].value=v; }); simulate(); if(ok) return {ok:true,msg:'合格！すべて正しい出力です。'}; const bits=firstErr.inVals.map(v=>v?1:0).join(''); return {ok:false,msg:`不合格：入力(${bits})で 期待=${firstErr.exp?1:0} / 実際=${firstErr.act?1:0}`}; }
-
   function withGateAdvice(res, rec){ const used=gateCount(); const tag = used<=rec ? '（✅ 推奨≤'+rec+' / 使った'+used+'）' : '（ℹ 推奨≤'+rec+' / 使った'+used+'）'; return { ok:res.ok, msg: res.msg + ' ' + tag } }
 
-  // ---------- クイズ定義（1〜8） ----------
+  // ====== クイズ定義（1〜8） ======
   const quizzes={
     1:{ title:'Q1：同じなら1（AとBが等しい）', explain:'AとBが同じときOut=1、違うときOut=0。推奨 ≤ 2', rec:2,
       setup(){ clearAll(); addNode('toggle',60,60,{label:'A'}); addNode('toggle',60,140,{label:'B'}); addNode('led',440,100,{label:'Out'}); },
@@ -263,9 +266,8 @@
     }
   };
 
-  // ----- ベン図（クイズごと） -----
+  // ====== ベン図（クイズごと） ======
   const vennCanvas=document.getElementById('venn');
-  const vennCtx=vennCanvas?vennCanvas.getContext('2d'):null;
   const vennCaption=document.getElementById('vennCaption');
   const vennSpec={
     '1':{vars:2, fn:(a,b)=> (a===b)},
@@ -277,28 +279,28 @@
     '7':{vars:2, fn:(a,b)=> !(a||b)},
     '8':{vars:3, fn:(a,b,c)=> ((a^b^c)===0)}
   };
-  function drawVenn(spec, canvas){ if(!canvas){return;} const ctx=canvas.getContext('2d'); const w=canvas.width, h=canvas.height; ctx.clearRect(0,0,w,h); ctx.save(); ctx.lineWidth=2; ctx.strokeStyle='#e5e7eb'; const hl='rgba(245,158,11,0.55)'; const A3={x:120,y:110,r:70}, B3={x:190,y:110,r:70}, C3={x:155,y:185,r:70}; const A2={x:w*0.37,y:h*0.5,r:Math.min(w,h)*0.27}, B2={x:w*0.63,y:h*0.5,r:Math.min(w,h)*0.27}; const inside=(p,x,y)=>{ const dx=x-p.x, dy=y-p.y; return (dx*dx+dy*dy)<=p.r*p.r; }; const step=1; if(spec){ ctx.fillStyle=hl; for(let y=0;y<h;y+=step){ for(let x=0;x<w;x+=step){ let a=false,b=false,c=false; if(spec.vars===1){ a=inside(A2,x,y);} else if(spec.vars===2){ a=inside(A2,x,y); b=inside(B2,x,y);} else { a=inside(A3,x,y); b=inside(B3,x,y); c=inside(C3,x,y);} if(spec.fn(a?1:0,b?1:0,c?1:0)){ ctx.fillRect(x,y,step,step); } } } }
-    if(spec&&spec.vars===1){ ctx.beginPath(); ctx.arc(A2.x,A2.y,A2.r,0,Math.PI*2); ctx.stroke(); ctx.fillStyle='#cbd5e1'; ctx.font='12px system-ui'; ctx.fillText('A', A2.x-6, A2.y-A2.r-6);
-    } else if(spec&&spec.vars===2){ ctx.beginPath(); ctx.arc(A2.x,A2.y,A2.r,0,Math.PI*2); ctx.stroke(); ctx.beginPath(); ctx.arc(B2.x,B2.y,B2.r,0,Math.PI*2); ctx.stroke(); ctx.fillStyle='#cbd5e1'; ctx.font='12px system-ui'; ctx.fillText('A', A2.x-6, A2.y-A2.r-6); ctx.fillText('B', B2.x-6, B2.y-B2.r-6);
-    } else if(spec&&spec.vars===3){ ctx.beginPath(); ctx.arc(A3.x,A3.y,A3.r,0,Math.PI*2); ctx.stroke(); ctx.beginPath(); ctx.arc(B3.x,B3.y,B3.r,0,Math.PI*2); ctx.stroke(); ctx.beginPath(); ctx.arc(C3.x,C3.y,C3.r,0,Math.PI*2); ctx.stroke(); ctx.fillStyle='#cbd5e1'; ctx.font='12px system-ui'; ctx.fillText('A', A3.x-6, A3.y-A3.r-6); ctx.fillText('B', B3.x-6, B3.y-B3.r-6); ctx.fillText('C', C3.x-6, C3.y-C3.r-6); }
+  function drawVenn(spec, canvas, overlay){ if(!canvas){return;} const ctx=canvas.getContext('2d'); const w=canvas.width, h=canvas.height; ctx.clearRect(0,0,w,h); ctx.save(); ctx.lineWidth=2; ctx.strokeStyle='#e5e7eb'; const fillExpect='rgba(204,255,0,0.55)'; const hatchFill='rgba(239,68,68,0.85)'; const A3={x:120,y:110,r:70}, B3={x:190,y:110,r:70}, C3={x:155,y:185,r:70}; const rad=Math.min(w,h)*0.27; const A2={x:w*0.37,y:h*0.5,r:rad}, B2={x:w*0.63,y:h*0.5,r:rad}; const inside=(p,x,y)=>{ const dx=x-p.x, dy=y-p.y; return (dx*dx+dy*dy)<=p.r*p.r; };
+    const step=1; if(spec){ ctx.fillStyle=fillExpect; for(let y=0;y<h;y+=step){ for(let x=0;x<w;x+=step){ let a=false,b=false,c=false; if(spec.vars===1){ a=inside(A2,x,y);} else if(spec.vars===2){ a=inside(A2,x,y); b=inside(B2,x,y);} else { a=inside(A3,x,y); b=inside(B3,x,y); c=inside(C3,x,y);} if(spec.fn(a?1:0,b?1:0,c?1:0)){ ctx.fillRect(x,y,step,step); } } } }
+    if(overlay){ ctx.fillStyle=hatchFill; const period=8, thick=3; for(let y=0;y<h;y+=step){ for(let x=0;x<w;x+=step){ let a=false,b=false,c=false; if(overlay.vars===1){ a=inside(A2,x,y);} else if(overlay.vars===2){ a=inside(A2,x,y); b=inside(B2,x,y);} else { a=inside(A3,x,y); b=inside(B3,x,y); c=inside(C3,x,y);} if(overlay.fn(a?1:0,b?1:0,c?1:0) && ((x+y)%period < thick)){ ctx.fillRect(x,y,step,step); } } } }
+    if(spec&&spec.vars===1 || overlay&&overlay.vars===1){ ctx.beginPath(); ctx.arc(A2.x,A2.y,A2.r,0,Math.PI*2); ctx.stroke(); ctx.fillStyle='#cbd5e1'; ctx.font='12px system-ui'; ctx.fillText('A', A2.x-6, A2.y-A2.r-6); }
+    if(spec&&spec.vars===2 || overlay&&overlay.vars===2){ ctx.beginPath(); ctx.arc(A2.x,A2.y,A2.r,0,Math.PI*2); ctx.stroke(); ctx.beginPath(); ctx.arc(B2.x,B2.y,B2.r,0,Math.PI*2); ctx.stroke(); ctx.fillStyle='#cbd5e1'; ctx.font='12px system-ui'; ctx.fillText('A', A2.x-6, A2.y-A2.r-6); ctx.fillText('B', B2.x-6, B2.y-B2.r-6); }
+    if(spec&&spec.vars===3 || overlay&&overlay.vars===3){ ctx.beginPath(); ctx.arc(A3.x,A3.y,A3.r,0,Math.PI*2); ctx.stroke(); ctx.beginPath(); ctx.arc(B3.x,B3.y,B3.r,0,Math.PI*2); ctx.stroke(); ctx.beginPath(); ctx.arc(C3.x,C3.y,C3.r,0,Math.PI*2); ctx.stroke(); ctx.fillStyle='#cbd5e1'; ctx.font='12px system-ui'; ctx.fillText('A', A3.x-6, A3.y-A3.r-6); ctx.fillText('B', B3.x-6, B3.y-B3.r-6); ctx.fillText('C', C3.x-6, C3.y-C3.r-6); }
     ctx.restore(); }
-  function renderVennById(id, caption){ const spec=vennSpec[id]||null; drawVenn(spec, vennCanvas); if(vennCaption){ vennCaption.textContent = id? ('Out=1 の領域：'+(caption||'')) : 'クイズを選ぶと、Out=1 の領域を色で示します'; } }
+  function renderVennById(id){ const spec=vennSpec[id]||null; drawVenn(spec, vennCanvas, null); if(vennCaption){ vennCaption.textContent = id? '色=問題の条件' : 'クイズを選ぶと、Out=1 の領域を色で示します'; } }
 
-  // ---------- ガイド（素子ごとのベン図） ----------
-  const guideSpecs={
-    AND:{vars:2, fn:(a,b)=> (a&&b)},
-    OR:{vars:2, fn:(a,b)=> (a||b)},
-    XOR:{vars:2, fn:(a,b)=> ((a^b)===1)},
-    NAND:{vars:2, fn:(a,b)=> !(a&&b)},
-    NOT:{vars:1, fn:(a)=> (!a)}
-  };
-  function drawGuideAll(){ const map=[['gAND','AND'],['gOR','OR'],['gXOR','XOR'],['gNAND','NAND'],['gNOT','NOT']]; map.forEach(([id,key])=>{ const cv=document.getElementById(id); const spec=guideSpecs[key]; drawVenn(spec, cv); }); }
+  // 実際の回路から斜線領域を作る
+  function buildActualSpecByQuizId(id){ const vs=vennSpec[id]; if(!vs) return null; const labels=['A','B','C'].slice(0,vs.vars); const tgs=labels.map(l=>f(l)); const Out=f('Out'); if(tgs.some(t=>!t)||!Out) return null; const saved=tgs.map(t=>!!t.value); const set=new Set(); for(let m=0;m<(1<<vs.vars);m++){ for(let i=0;i<vs.vars;i++){ tgs[i].value=!!((m>>i)&1);} simulate(); if(!!Out.value) set.add(m); } saved.forEach((v,i)=>{ tgs[i].value=v; }); simulate(); return { vars:vs.vars, fn:(a,b,c)=>{ const bits=(a?1:0)|((b?1:0)<<1)|((c?1:0)<<2); return set.has(bits); } }; }
 
-  // ---------- クイズ起動＆判定 ----------
-  document.querySelectorAll('[data-quiz]').forEach(btn=>btn.addEventListener('click',()=>{ const id=btn.getAttribute('data-quiz'); const q=quizzes[id]; if(!q) return; q.setup(); quizTitleEl.textContent=q.title; hintEl.textContent=q.explain; document.querySelectorAll('[data-quiz]').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderVennById(id,q.explain); }));
-  document.getElementById('btnCheck').addEventListener('click',()=>{ const title=quizTitleEl.textContent||''; const q=Object.values(quizzes).find(x=>x.title===title); if(!q){ hintEl.textContent='まずクイズを選択してください。'; return; } const r=q.check(); hintEl.textContent=(r.ok?'✅ ':'❌ ')+r.msg; });
+  // ====== ガイド（素子ごとのベン図） ======
+  const guideSpecs={ AND:{vars:2, fn:(a,b)=> (a&&b)}, OR:{vars:2, fn:(a,b)=> (a||b)}, XOR:{vars:2, fn:(a,b)=> ((a^b)===1)}, NAND:{vars:2, fn:(a,b)=> !(a&&b)}, NOT:{vars:1, fn:(a)=> (!a)} };
+  function drawGuideAll(){ const map=[['gAND','AND'],['gOR','OR'],['gXOR','XOR'],['gNAND','NAND'],['gNOT','NOT']]; map.forEach(([id,key])=>{ const cv=document.getElementById(id); const spec=guideSpecs[key]; drawVenn(spec, cv, null); }); }
 
-  renderVennById(null,'');
+  // ====== クイズ起動＆判定 ======
+  document.querySelectorAll('[data-quiz]').forEach(btn=>btn.addEventListener('click',()=>{ const idx=parseInt(btn.getAttribute('data-quiz')); const id=orderMap[idx-1]; const q=quizzes[id]; if(!q) return; q.setup(); currentIdx=idx; currentId=id; const parts=q.title.split('：'); const baseTitle=(parts.length>1? parts.slice(1).join('：') : q.title); quizTitleEl.textContent='Q'+idx+'：'+baseTitle; hintEl.textContent=q.explain; document.querySelectorAll('[data-quiz]').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderVennById(id); }));
+  document.getElementById('btnCheck').addEventListener('click',()=>{ if(!currentId){ hintEl.textContent='まずクイズを選択してください。'; return; } const q=quizzes[currentId]; const r=q.check(); hintEl.textContent=(r.ok?'✅ ':'❌ ')+r.msg+' ／ ベン図：色=問題、斜線=あなたの回路'; const exp=vennSpec[currentId]; const act=buildActualSpecByQuizId(currentId); drawVenn(exp, vennCanvas, act); if(vennCaption) vennCaption.textContent='色=問題の条件 ／ 斜線=あなたの回路'; });
+
+  // 初期化
+  renderVennById(null);
   drawGuideAll();
   simulate(); updateStatus();
 })();
